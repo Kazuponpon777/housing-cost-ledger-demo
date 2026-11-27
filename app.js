@@ -230,8 +230,9 @@ function renderScenario(scenario, groups) {
 }
 
 function trialResults(trial) {
+  const { landTotalLabel } = index.catalog;
   const difference = ({ allPlan, benefitPlan }) => allPlan && benefitPlan ? signed(benefitPlan.net - allPlan.net) : '—';
-  const groupRows = trial.groups.map(row => `<tr><th scope="row">${esc(row.name)}<small>${row.count}区画</small></th>
+  const groupRows = trial.groups.map(row => `<tr><th scope="row">${esc(row.id === 'all' ? landTotalLabel : row.name)}<small>${row.count}区画</small></th>
     <td class="num net">${man(row.allPlan?.net)}<small>${percent(row.allPlan?.netRate)}</small></td>
     <td class="num net">${man(row.benefitPlan?.net)}<small>${percent(row.benefitPlan?.netRate)}</small></td>
     <td class="num">${difference(row)}</td></tr>`).join('');
@@ -243,7 +244,7 @@ function trialResults(trial) {
   const source = trial.source ? `${trial.source.title}（承認版 v${trial.source.version}）の共通分` : '手入力の追加費用';
   return `<h3>試算結果</h3>
     <p class="small muted">${esc(source)} ${man(trial.amount)}万円を面積で配賦 · 判定日 ${esc(trial.date)} · 税抜万円</p>
-    <div class="table-wrap"><table class="compact"><caption class="sr-only">団地全体・引渡し状況別の試算結果</caption>
+    <div class="table-wrap"><table class="compact"><caption class="sr-only">${esc(landTotalLabel)}・引渡し状況別の試算結果</caption>
       <thead><tr><th>集計範囲</th><th class="num">A 全区画の採算</th><th class="num">B 受益${trial.beneficiaryCount}区画の採算</th>
       <th class="num">採算差（B − A）</th></tr></thead><tbody>${groupRows}</tbody></table></div>
     <p class="small muted">採算は補修・保証反映後。集計区分は判定日時点の引渡し状況です。</p>

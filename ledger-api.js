@@ -1,6 +1,6 @@
 import {
   allocationTrialFor, allocationTrialsFor, bases, categories, closePeriod, exportAllocationTrialCsv, exportCsv,
-  invoiceCsvColumns, LedgerError, origins, periodFor, previewAllocation, progress, projectTypes, reconcileInvoices,
+  invoiceCsvColumns, landTotalLabel, LedgerError, origins, periodFor, previewAllocation, progress, projectTypes, reconcileInvoices,
   registerLot, registerProject, reportFor, saveAllocationTrial, saveCost, stages, updateLot, viewFor,
 } from './model.js';
 
@@ -15,7 +15,7 @@ export function ledgerApi(store, method, path, input) {
   if (method === 'GET' && path === '/api/projects') {
     const state = store.read();
     return json({
-      catalog: { categories, bases, origins, projectTypes, stages }, periods: state.periods,
+      catalog: { categories, bases, origins, projectTypes, stages, landTotalLabel }, periods: state.periods,
       projects: state.projects.map(project => {
         const report = reportFor(state, project.id);
         return {

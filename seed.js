@@ -54,7 +54,7 @@ export function createSeed() {
   });
   add('F-002', land, {
     title: '共用排水の追加工事', category: 'common', date: '2026-04-01',
-    purpose: '団地全体の雨水を流す共用排水設備を増強する。',
+    purpose: '造成区域全体の雨水を流す共用排水設備を増強する。',
     evidence: '排水系統図 D-04／見積 Q-D02／発注 O-D02／請求 I-D02',
     reason: land.comparison.reason, basis: 'area', targets: targets(lotIds),
     documents: {

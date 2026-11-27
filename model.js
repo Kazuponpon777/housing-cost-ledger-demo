@@ -16,6 +16,7 @@ export const bases = { area: '面積', price: '分譲価額', ratio: '根拠付�
 export const origins = { original: '当初計画に含まれる工事の見積変更', new: '後から発生した追加工事', repair: '引渡し後の補修・保証' };
 export const stages = { quote: '見積', order: '発注', invoice: '請求' };
 export const projectTypes = { land: '分譲地', custom: '注文住宅' };
+export const landTotalLabel = '宅地造成全体';
 const own = (object, key) => Object.hasOwn(object, key);
 const clean = value => typeof value === 'string' ? value.trim().slice(0, 1000) : '';
 const yen = value => Number.isSafeInteger(value) && value >= 0 && value <= 1_000_000_000_000;
@@ -440,7 +441,7 @@ export function reportFor(state, projectId) {
   return {
     projectId, lots, changeRevenue: lots.reduce((sum, lot) => sum + lot.changeRevenue, 0), decisionCount: costs.filter(cost => cost.draft).length,
     groups: groupLots(lots).filter(group => project.type === 'land' || group.id === 'all').map(({ id, name, items }) => ({
-      id, name: id === 'all' && project.type === 'land' ? '団地全体' : name, count: items.length,
+      id, name: id === 'all' && project.type === 'land' ? landTotalLabel : name, count: items.length,
       planned: summarize(items, 'planned'), recorded: summarize(items, 'recorded'), latest: summarize(items, 'latest'),
     })),
     comparison: comparison(state, project, costs, lots),
@@ -499,7 +500,7 @@ export function previewAllocation(state, projectId, input) {
     projectId, date, amount, basis: 'area', beneficiaryCount: beneficiaries.length,
     source: approval ? { costId: input.costId, title: approval.data.title, version: approval.version } : null,
     lots, groups: groupLots(lots).map(({ id, name, items }) => ({
-      id, name: id === 'all' ? '団地全体' : name, count: items.length,
+      id, name: id === 'all' ? landTotalLabel : name, count: items.length,
       allPlan: summarize(items, 'allPlan').values, benefitPlan: summarize(items, 'benefitPlan').values,
     })),
   };
@@ -712,14 +713,14 @@ export function exportAllocationTrialCsv(state, projectId, id) {
   ];
   const headers = ['案件', '試算ID', '試算名', '対象費用', '対象費用の種別', '対象費用ID', '対象費用の承認版',
     '受益区画を選んだ理由', '受益区画の判定日', '配賦基準', '保存日時（UTC）', '行種別', '対象', '判定日時点の進捗', 'B案の受益対象',
-    '対象費用総額_税抜円（団地全体行のみ）', 'A案（全区画）_配賦額_税抜円', 'B案（受益区画）_配賦額_税抜円',
+    `対象費用総額_税抜円（${landTotalLabel}行のみ）`, 'A案（全区画）_配賦額_税抜円', 'B案（受益区画）_配賦額_税抜円',
     '配賦差額（B−A）_税抜円', 'A案（全区画）_補修後採算_税抜円', 'B案（受益区画）_補修後採算_税抜円',
     '採算差額（B−A）_税抜円'];
   const source = snapshot.source;
   const metadata = [projectName, id, name, costName, source ? '承認済み工事の共通分' : '手入力の追加費用', source?.costId,
     source?.version, reason, snapshot.date, bases[snapshot.basis], savedAt];
   return encodeCsv(headers, [
-    [...metadata, '団地全体', totals.name, '', '', snapshot.amount,
+    [...metadata, landTotalLabel, landTotalLabel, '', '', snapshot.amount,
       ...figures(sum('allAllocation'), sum('benefitAllocation'), totals.allPlan.net, totals.benefitPlan.net)],
     ...snapshot.lots.map(lot => [
       ...metadata, '区画', lot.name, lot.status, lot.beneficiary ? '対象' : '対象外', '',
