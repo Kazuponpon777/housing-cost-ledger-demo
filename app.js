@@ -159,6 +159,24 @@ function metricCells(values) {
     <td class="num">${man(values.repair)}</td><td class="num net">${man(values.net)}</td><td class="num net">${percent(values.netRate)}</td>`;
 }
 
+function renderDemoGuide() {
+  return `<section class="panel demo-guide" aria-labelledby="demo-guide-title">
+    <h2 id="demo-guide-title">青葉台の架空データで試す</h2>
+    <div class="demo-guide-grid">
+      <article>
+        <h3>採算比較</h3>
+        <p>「承認済み工事の共通分を使う」で「共用排水の追加工事」を選び、6〜10号地にチェックします。「2案を比較」で宅地造成全体・引渡し済み・残り区画の採算を見比べられます。</p>
+        <button class="btn" data-allocation-trial>比較の設定を開く</button>
+      </article>
+      <article>
+        <h3>CSV照合</h3>
+        <p>「青葉台の架空CSV」をダウンロードして読み込みます。請求書番号の列に「請求伝票No」、税抜請求額の列に「税抜金額」を選び、「照合する」を押します。</p>
+        <button class="btn" data-reconcile-invoices>照合画面を開く</button>
+      </article>
+    </div>
+  </section>`;
+}
+
 function renderReport() {
   const { project, report } = view;
   if (!project.lots.length) return missingUnits();
@@ -187,6 +205,7 @@ function renderReport() {
   const snapshotTitle = project.type === 'land' ? '引渡し時点の確定記録' : '契約・引渡し時点の記録';
   const countLabel = project.type === 'land' ? '区画' : '棟';
   return heading('採算比較', `${project.name} の当初計画、固定記録、最新の着地見込みを比較します。`, trial + csv) +
+    (demo && project.id === 'aoba' ? renderDemoGuide() : '') +
     `<section class="kpis" aria-label="採算の概要">
       ${kpi('当初計画の粗利', man(all.planned.values.gross), '万円', `全${all.count}${countLabel} · 粗利率 ${percent(all.planned.values.grossRate)}`, 'gray')}
       ${kpi(snapshotTitle, man(recorded.values?.gross), '万円', `記録済み ${recorded.count}${countLabel} · 粗利率 ${percent(recorded.values?.grossRate)}`, 'blue')}

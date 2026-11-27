@@ -140,6 +140,13 @@ legend { color: #294461; font-size: 12px; font-weight: 700; }
 .trial-save { border-top: 1px solid var(--line); margin-top: 15px; }
 .trial-reason { white-space: pre-wrap; }
 .demo-notice { padding: 7px 14px; color: #563b12; background: #fff0cf; border-bottom: 1px solid #e5d3ad; font-size: 12px; }
+.demo-guide { padding: 13px 17px 15px; border-color: #d1dfeb; }
+.demo-guide h2 { margin-bottom: 8px; font-size: 15px; }
+.demo-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.demo-guide article { display: flex; flex-direction: column; align-items: flex-start; background: #f4f7fb; border-radius: 7px; padding: 9px 12px; }
+.demo-guide h3 { font-size: 13px; }
+.demo-guide p { margin: 3px 0 8px; color: var(--muted); font-size: 12px; }
+.demo-guide .btn { margin-top: auto; min-height: 30px; padding: 4px 9px; font-size: 12px; }
 .trial-list td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; min-width: 110px; }
 .invoice-entry { padding: 6px 0; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
 [data-invoice-results] .badges { margin-bottom: 8px; }
@@ -154,6 +161,8 @@ legend { color: #294461; font-size: 12px; font-weight: 700; }
   th, td { padding-left: 10px; padding-right: 10px; }
 }
 @media (max-width: 730px) {
+  .demo-guide { padding: 10px; }
+  .demo-guide-grid { grid-template-columns: 1fr; }
   .sidebar { position: static; width: auto; padding: 10px 12px 6px; }
   .sidebar nav { flex-direction: row; padding-top: 5px; }
   .sidebar nav a { flex: 1; justify-content: center; padding: 4px 5px; white-space: nowrap; font-size: 12px; gap: 5px; }
