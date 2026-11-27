@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja" data-app-mode="demo">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>住宅原価台帳</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#report/aoba"><span class="brand-icon" aria-hidden="true">▰</span><span>住宅原価台帳<small>戸建て・分譲地</small></span></a>
+    <nav aria-label="メインメニュー">
+      <a data-page="projects" href="#projects"><span aria-hidden="true">▤</span>案件一覧</a>
+      <a data-page="costs" id="nav-costs" href="#costs/aoba"><span aria-hidden="true">≡</span>原価・配賦</a>
+      <a data-page="report" id="nav-report" href="#report/aoba"><span aria-hidden="true">▥</span>採算比較</a>
+    </nav>
+    <div class="sidebar-footer"><span></span>架空データ・ローカル試作</div>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <span id="breadcrumb">住宅原価台帳</span>
+      <label class="project-context" id="project-context" hidden>表示案件 <select id="project-select"></select></label>
+    </header>
+    <p class="demo-notice"><strong>公開デモ · 架空データ専用</strong>　編集内容はこのブラウザに保存されます。CSV照合もブラウザ内で処理します。</p>
+    <main id="main" aria-busy="true"><p class="muted">読み込み中…</p></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
